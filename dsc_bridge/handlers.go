@@ -207,7 +207,7 @@ type pairingResult struct {
 // We marshal the request body via encoding/json (not fmt.Sprintf) so that
 // pairing codes containing JSON-special characters can't break out of the body.
 func validatePairingCode(siteURL, code, agentFP string) (*pairingResult, error) {
-	url := fmt.Sprintf("%s/api/method/dsc_integration.api.agent.validate_pairing_code", siteURL)
+	url := fmt.Sprintf("%s/api/method/hns_dsc_integration.api.agent.validate_pairing_code", siteURL)
 
 	reqBody, err := json.Marshal(map[string]string{
 		"pairing_code":      code,
